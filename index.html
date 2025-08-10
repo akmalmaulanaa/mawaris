@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi & Kalkulator Waris Islam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .text-dalil {
+            font-size: 1rem; /* Ukuran font lebih kecil untuk mobile */
+            line-height: 1.6;
+        }
+        @media (min-width: 768px) {
+            .text-dalil {
+                font-size: 1.25rem; /* Ukuran font standar untuk desktop */
+                line-height: 1.8;
+            }
+        }
+        /* Style untuk modal laporan */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background-color: #1f2937;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 95%; /* Lebih lebar untuk mobile */
+            width: 90%;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 2px solid #3b82f6;
+            animation: fadeIn 0.3s;
+        }
+        @media (min-width: 768px) {
+            .modal-content {
+                max-width: 80%;
+            }
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .family-tree ul {
+            position: relative;
+            padding-left: 20px;
+        }
+        .family-tree li {
+            list-style: none;
+            position: relative;
+        }
+        .family-tree li::before {
+            content: '';
+            position: absolute;
+            left: -16px;
+            top: 10px;
+            width: 12px;
+            height: 1px;
+            background-color: #6b7280;
+        }
+        .family-tree li:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: -16px;
+            top: 10px;
+            bottom: 0;
+            width: 1px;
+            background-color: #6b7280;
+        }
+        .family-tree li:last-child::after {
+            content: '';
+            position: absolute;
+            left: -16px;
+            top: 10px;
+            height: 10px;
+            width: 1px;
+            background-color: #6b7280;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 to-gray-800 text-white antialiased min-h-screen flex flex-col md:flex-row">
+
+    <!-- Sidebar Navigasi -->
+    <aside class="w-full md:w-64 bg-gray-900 text-white p-4 md:p-6 shadow-lg md:flex md:flex-col md:justify-between flex-shrink-0">
+        <div class="mb-6">
+            <h1 class="text-2xl md:text-3xl font-bold text-center md:text-left mb-4 text-blue-400">Mawaris (kelompok 5)</h1>
+            <nav>
+                <ul class="flex flex-row md:flex-col justify-around md:justify-start space-x-2 md:space-x-0 md:space-y-2">
+                    <li><button onclick="showSection('materi')" class="w-full text-left px-4 py-2 md:py-3 rounded-lg transition-colors duration-200 hover:bg-gray-700 focus:bg-gray-700 focus:outline-none bg-gray-700 text-sm md:text-base" id="nav-materi">Materi</button></li>
+                    <li><button onclick="showSection('kalkulator')" class="w-full text-left px-4 py-2 md:py-3 rounded-lg transition-colors duration-200 hover:bg-gray-700 focus:bg-gray-700 focus:outline-none text-sm md:text-base" id="nav-kalkulator">Kalkulator & Tanya Jawab</button></li>
+                    <li><button onclick="showSection('studi-kasus')" class="w-full text-left px-4 py-2 md:py-3 rounded-lg transition-colors duration-200 hover:bg-gray-700 focus:bg-gray-700 focus:outline-none text-sm md:text-base" id="nav-studi-kasus">Studi Kasus</button></li>
+                    <li><button onclick="showSection('silsilah')" class="w-full text-left px-4 py-2 md:py-3 rounded-lg transition-colors duration-200 hover:bg-gray-700 focus:bg-gray-700 focus:outline-none text-sm md:text-base" id="nav-silsilah">Silsilah Keluarga</button></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="hidden md:block text-sm text-center text-gray-500">
+            <p>&copy; 2024. All Rights Reserved.</p>
+        </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 p-4 md:p-8 overflow-y-auto">
+
+        <!-- Bagian Materi (Presentasi) -->
+        <section id="materi" class="space-y-4 md:space-y-6">
+            <!-- Slide 1: Pendahuluan -->
+            <div class="slide bg-gray-800 rounded-xl shadow-lg ring-2 ring-blue-500 p-4 md:p-10 transition-transform duration-300 transform scale-100">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-400 mb-2 md:mb-4">Pengenalan Ilmu Mawaris</h2>
+                <p class="text-base md:text-lg leading-relaxed text-gray-300">
+                    Ilmu Mawaris adalah ilmu yang mempelajari tentang pembagian harta peninggalan orang yang telah meninggal dunia kepada ahli warisnya menurut syariat Islam. Tujuannya untuk memastikan pembagian yang adil dan sesuai dengan ketentuan Allah.
+                </p>
+                <p class="text-base md:text-lg leading-relaxed text-gray-300 mt-2 md:mt-4">
+                    Sumber hukum ilmu waris berasal dari <strong>Al-Qur'an, Hadis, dan Ijma' Ulama</strong>. Dasar-dasar ini sangat penting untuk memastikan tidak ada kecurangan dalam pembagian.
+                </p>
+            </div>
+            <!-- Slide 2: Kewajiban Sebelum Pembagian -->
+            <div class="slide bg-gray-800 rounded-xl shadow-lg ring-2 ring-blue-500 p-4 md:p-10 hidden">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-400 mb-2 md:mb-4">Kewajiban Sebelum Pembagian Harta</h2>
+                <p class="text-base md:text-lg leading-relaxed text-gray-300">
+                    Sebelum harta warisan dibagikan, ada beberapa kewajiban yang harus diselesaikan dari total harta peninggalan.
+                </p>
+                <ul class="list-disc list-inside space-y-1 md:space-y-2 text-base md:text-lg text-gray-300 mt-2 md:mt-4">
+                    <li><strong>Biaya Pengurusan Jenazah</strong>: Seluruh biaya pemakaman, penguburan, dll.</li>
+                    <li><strong>Pelunasan Utang</strong>: Semua utang pewaris, baik kepada Allah (seperti zakat atau fidyah) maupun kepada manusia, wajib dilunasi.</li>
+                    <li><strong>Pelaksanaan Wasiat</strong>: Jika ada wasiat yang dibuat, maka dilaksanakan, dengan batasan maksimal <strong>sepertiga</strong> dari total harta yang tersisa.</li>
+                </ul>
+                <p class="text-base md:text-lg leading-relaxed text-gray-300 mt-2 md:mt-4">Harta yang dibagikan adalah <strong>harta bersih</strong> setelah menyelesaikan semua kewajiban di atas.</p>
+            </div>
+            <!-- Slide 3: Dalil Al-Qur'an tentang Waris -->
+            <div class="slide bg-gray-800 rounded-xl shadow-lg ring-2 ring-blue-500 p-4 md:p-10 hidden">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-400 mb-2 md:mb-4">Dalil Al-Qur'an tentang Waris</h2>
+                <p class="text-base md:text-lg leading-relaxed text-gray-300 mb-2 md:mb-4">
+                    Pembagian warisan telah diatur secara rinci dalam Al-Qur'an.
+                </p>
+                <div class="bg-gray-700 p-3 rounded-lg">
+                    <p class="text-dalil font-semibold text-gray-100 italic">
+                        "Allah mensyariatkan (mewajibkan) kepadamu tentang (pembagian warisan untuk) anak-anakmu, (yaitu) bagian seorang anak laki-laki sama dengan bagian dua orang anak perempuan..." (QS. An-Nisa: 11)
+                    </p>
+                </div>
+                <div class="bg-gray-700 p-3 rounded-lg mt-2 md:mt-4">
+                    <p class="text-dalil font-semibold text-gray-100 italic">
+                        "...Untukmu (para suami) seperdua dari harta yang ditinggalkan oleh istri-istrimu, jika mereka tidak mempunyai anak..." (QS. An-Nisa: 12)
+                    </p>
+                </div>
+                <div class="bg-gray-700 p-3 rounded-lg mt-2 md:mt-4">
+                    <p class="text-dalil font-semibold text-gray-100 italic">
+                        "Mereka meminta fatwa kepadamu (tentang kalalah). Katakanlah, 'Allah memberi fatwa kepadamu tentang kalalah (yaitu): jika seorang meninggal dunia, dan ia tidak mempunyai anak dan ia mempunyai saudara perempuan, maka bagiannya (saudara perempuan itu) seperdua dari harta yang ditinggalkannya..." (QS. An-Nisa: 176)
+                    </p>
+                </div>
+            </div>
+            <!-- Slide 4: Kelompok Ahli Waris -->
+            <div class="slide bg-gray-800 rounded-xl shadow-lg ring-2 ring-blue-500 p-4 md:p-10 hidden">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-400 mb-2 md:mb-4">Kelompok Ahli Waris</h2>
+                <p class="text-base md:text-lg leading-relaxed text-gray-300">
+                    Ahli waris dibagi menjadi dua kelompok besar: <strong>Ashabul Furudh</strong> dan <strong>Ashabah</strong>.
+                </p>
+                <h3 class="text-xl md:text-2xl font-semibold mt-2 md:mt-4 mb-1 md:mb-2">1. Ashabul Furudh</h3>
+                <p class="text-base md:text-lg leading-relaxed text-gray-300">
+                    Ahli waris yang bagiannya sudah ditetapkan secara pasti dalam Al-Qur'an. Contohnya: <strong>suami, istri, anak perempuan, ayah, dan ibu</strong>.
+                </p>
+                <h3 class="text-xl md:text-2xl font-semibold mt-2 md:mt-4 mb-1 md:mb-2">2. Ashabah</h3>
+                <p class="text-base md:text-lg leading-relaxed text-gray-300">
+                    Ahli waris yang mendapatkan sisa harta setelah dibagikan kepada Ashabul Furudh. Contohnya: <strong>anak laki-laki, cucu laki-laki, dan saudara laki-laki</strong>.
+                </p>
+            </div>
+            <!-- Slide 5: Hajb (Penghalang Waris) -->
+            <div class="slide bg-gray-800 rounded-xl shadow-lg ring-2 ring-blue-500 p-4 md:p-10 hidden">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-400 mb-2 md:mb-4">Hajb (Penghalang Waris)</h2>
+                <p class="text-base md:text-lg leading-relaxed text-gray-300">
+                    <strong>Hajb</strong> adalah keadaan di mana keberadaan ahli waris lain dapat menghalangi atau mengurangi hak waris seseorang. Ada dua jenis utama:
+                </p>
+                <ul class="list-disc list-inside space-y-1 md:space-y-2 text-base md:text-lg text-gray-300 mt-2 md:mt-4">
+                    <li><strong>Hajb Hirman (Penghalang Total)</strong>: Ahli waris tidak mendapat bagian sama sekali. Contohnya, kehadiran <strong>anak laki-laki</strong> akan menghalangi <strong>cucu laki-laki</strong> untuk mendapat warisan.</li>
+                    <li><strong>Hajb Nuqshan (Pengurangan Bagian)</strong>: Bagian ahli waris berkurang. Contohnya, bagian <strong>suami</strong> berkurang dari <strong>1/2</strong> menjadi <strong>1/4</strong> karena adanya anak pewaris.</li>
+                </ul>
+            </div>
+            <!-- Navigasi Slide -->
+            <div class="flex justify-between items-center mt-4 md:mt-6">
+                <button onclick="prevSlide()" class="px-4 py-2 md:px-6 md:py-3 bg-gray-600 text-white rounded-lg font-semibold hover:bg-gray-500 transition-colors duration-200 text-sm md:text-base">Sebelumnya</button>
+                <span id="slide-info" class="text-gray-400 text-sm md:text-base">Slide 1 dari 5</span>
+                <button onclick="nextSlide()" class="px-4 py-2 md:px-6 md:py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors duration-200 text-sm md:text-base">Selanjutnya</button>
+            </div>
+        </section>
+
+        <!-- Bagian Kalkulator & Tanya Jawab -->
+        <section id="kalkulator" class="hidden">
+            <div class="bg-gray-800 rounded-xl shadow-lg ring-2 ring-blue-500 p-4 md:p-8 mb-4 md:mb-6">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-400 text-center mb-4 md:mb-6">Kalkulator Waris</h2>
+                
+                <div class="mb-3 md:mb-4">
+                    <label for="hartaBersih" class="block text-gray-300 font-medium mb-1 text-sm md:text-base">Total Harta Bersih (Rp)</label>
+                    <input type="number" id="hartaBersih" placeholder="Contoh: 120000000" class="w-full px-3 py-2 md:px-4 md:py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm md:text-base">
+                </div>
+
+                <h3 class="text-lg md:text-xl font-semibold text-gray-300 mt-4 md:mt-6 mb-3 md:mb-4">Masukkan Ahli Waris</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+                    <div>
+                        <label for="jSuami" class="block text-gray-300 font-medium mb-1 text-sm md:text-base">Suami</label>
+                        <select id="jSuami" class="w-full px-3 py-2 md:px-4 md:py-2 border border-gray-600 bg-gray-700 text-white rounded-lg text-sm md:text-base">
+                            <option value="0">0</option><option value="1">1</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="jIstri" class="block text-gray-300 font-medium mb-1 text-sm md:text-base">Istri</label>
+                        <select id="jIstri" class="w-full px-3 py-2 md:px-4 md:py-2 border border-gray-600 bg-gray-700 text-white rounded-lg text-sm md:text-base">
+                            <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="jAnakLaki" class="block text-gray-300 font-medium mb-1 text-sm md:text-base">Anak Laki-laki</label>
+                        <input type="number" id="jAnakLaki" placeholder="0" min="0" class="w-full px-3 py-2 md:px-4 md:py-2 border border-gray-600 bg-gray-700 text-white rounded-lg text-sm md:text-base">
+                    </div>
+                    <div>
+                        <label for="jAnakPerempuan" class="block text-gray-300 font-medium mb-1 text-sm md:text-base">Anak Perempuan</label>
+                        <input type="number" id="jAnakPerempuan" placeholder="0" min="0" class="w-full px-3 py-2 md:px-4 md:py-2 border border-gray-600 bg-gray-700 text-white rounded-lg text-sm md:text-base">
+                    </div>
+                    <div>
+                        <label for="jAyah" class="block text-gray-300 font-medium mb-1 text-sm md:text-base">Ayah</label>
+                        <select id="jAyah" class="w-full px-3 py-2 md:px-4 md:py-2 border border-gray-600 bg-gray-700 text-white rounded-lg text-sm md:text-base">
+                            <option value="0">0</option><option value="1">1</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="jIbu" class="block text-gray-300 font-medium mb-1 text-sm md:text-base">Ibu</label>
+                        <select id="jIbu" class="w-full px-3 py-2 md:px-4 md:py-2 border border-gray-600 bg-gray-700 text-white rounded-lg text-sm md:text-base">
+                            <option value="0">0</option><option value="1">1</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="jKakek" class="block text-gray-300 font-medium mb-1 text-sm md:text-base">Kakek</label>
+                        <select id="jKakek" class="w-full px-3 py-2 md:px-4 md:py-2 border border-gray-600 bg-gray-700 text-white rounded-lg text-sm md:text-base">
+                            <option value="0">0</option><option value="1">1</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="jNenek" class="block text-gray-300 font-medium mb-1 text-sm md:text-base">Nenek</label>
+                        <select id="jNenek" class="w-full px-3 py-2 md:px-4 md:py-2 border border-gray-600 bg-gray-700 text-white rounded-lg text-sm md:text-base">
+                            <option value="0">0</option><option value="1">1</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="jCucuLaki" class="block text-gray-300 font-medium mb-1 text-sm md:text-base">Cucu Laki-laki</label>
+                        <input type="number" id="jCucuLaki" placeholder="0" min="0" class="w-full px-3 py-2 md:px-4 md:py-2 border border-gray-600 bg-gray-700 text-white rounded-lg text-sm md:text-base">
+                    </div>
+                    <div>
+                        <label for="jSaudaraKandungLaki" class="block text-gray-300 font-medium mb-1 text-sm md:text-base">Saudara Kandung Laki</label>
+                        <input type="number" id="jSaudaraKandungLaki" placeholder="0" min="0" class="w-full px-3 py-2 md:px-4 md:py-2 border border-gray-600 bg-gray-700 text-white rounded-lg text-sm md:text-base">
+                    </div>
+                    <div>
+                        <label for="jSaudaraKandungPerempuan" class="block text-gray-300 font-medium mb-1 text-sm md:text-base">Saudara Kandung Perempuan</label>
+                        <input type="number" id="jSaudaraKandungPerempuan" placeholder="0" min="0" class="w-full px-3 py-2 md:px-4 md:py-2 border border-gray-600 bg-gray-700 text-white rounded-lg text-sm md:text-base">
+                    </div>
+                </div>
+                
+                <button onclick="hitungWaris()" class="mt-4 md:mt-6 w-full bg-green-600 text-white font-bold py-2 md:py-3 px-6 rounded-lg hover:bg-green-500 transition-colors duration-200 shadow-lg text-sm md:text-base">
+                    Hitung
+                </button>
+                
+                <div id="hasil-kalkulator" class="mt-4 md:mt-6 p-4 md:p-6 bg-gray-700 rounded-xl border border-green-500 hidden">
+                    <h3 class="text-lg md:text-xl font-bold text-green-400 mb-2 md:mb-3">Hasil Perhitungan Singkat</h3>
+                    <div id="hasil-detail" class="text-gray-200 text-sm md:text-base"></div>
+                    <button onclick="showReportModal()" id="btn-report" class="mt-3 md:mt-4 w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-500 transition-colors duration-200 shadow-lg text-sm md:text-base hidden">
+                        Lihat Laporan Detail
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bagian Chat AI -->
+            <div class="bg-gray-800 rounded-xl shadow-lg ring-2 ring-blue-500 p-4 md:p-8 mt-4 md:mt-6 flex flex-col h-[70vh]">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-400 text-center mb-4 md:mb-6">Tanya Jawab (AI)</h2>
+                
+                <div id="chat-container" class="flex-1 overflow-y-auto mb-3 md:mb-4 p-3 md:p-4 border border-gray-600 rounded-lg bg-gray-900 flex flex-col space-y-3 md:space-y-4 text-sm md:text-base">
+                    <!-- Pesan chat akan ditambahkan di sini -->
+                </div>
+                
+                <div class="flex items-end space-x-2 mt-3 md:mt-4">
+                    <textarea id="chat-input" rows="1" class="flex-1 resize-none px-3 py-2 md:px-4 md:py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm md:text-base" placeholder="Tanyakan tentang warisan..."></textarea>
+                    <button onclick="sendMessage()" class="bg-blue-600 text-white font-bold py-2 px-4 md:px-6 rounded-lg hover:bg-blue-500 transition-colors duration-200 flex-shrink-0 shadow-lg text-sm md:text-base">
+                        Kirim
+                    </button>
+                </div>
+            </div>
+            <div id="message-box" class="fixed bottom-4 right-4 bg-red-500 text-white px-4 py-2 rounded-lg shadow-xl hidden text-sm md:text-base"></div>
+        </section>
+        
+        <!-- Bagian Studi Kasus -->
+        <section id="studi-kasus" class="hidden">
+            <div class="bg-gray-800 rounded-xl shadow-lg ring-2 ring-blue-500 p-4 md:p-8 mb-4 md:mb-6">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-400 text-center mb-4 md:mb-6">Simulasi Studi Kasus</h2>
+                <div class="space-y-4 md:space-y-6">
+                    <!-- Studi Kasus 1: Pewaris laki-laki dengan anak -->
+                    <div class="bg-gray-700 rounded-lg p-4 md:p-6 shadow-md border border-gray-600">
+                        <h3 class="text-lg md:text-xl font-bold text-gray-200 mb-1 md:mb-2">Kasus 1: Pewaris laki-laki dengan Anak</h3>
+                        <p class="text-sm md:text-base text-gray-300">Seorang laki-laki meninggal dengan harta bersih Rp 150.000.000. Ahli warisnya adalah <strong>seorang istri</strong>, <strong>seorang anak laki-laki</strong>, dan <strong>seorang anak perempuan.</strong></p>
+                        <button onclick="loadCaseStudy('case1')" class="mt-2 md:mt-4 bg-green-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-green-500 transition-colors duration-200 text-sm md:text-base">
+                            Coba Simulasi
+                        </button>
+                    </div>
+                    <!-- Studi Kasus 2: Kalalah (tanpa anak dan orang tua) -->
+                    <div class="bg-gray-700 rounded-lg p-4 md:p-6 shadow-md border border-gray-600">
+                        <h3 class="text-lg md:text-xl font-bold text-gray-200 mb-1 md:mb-2">Kasus 2: Kalalah</h3>
+                        <p class="text-sm md:text-base text-gray-300">Seorang perempuan meninggal dengan harta bersih Rp 90.000.000. Ia tidak memiliki anak maupun orang tua. Ahli warisnya adalah seorang suami, seorang saudara laki-laki kandung, dan seorang saudara perempuan kandung.</p>
+                        <button onclick="loadCaseStudy('case2')" class="mt-2 md:mt-4 bg-green-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-green-500 transition-colors duration-200 text-sm md:text-base">
+                            Coba Simulasi
+                        </button>
+                    </div>
+                    <!-- Studi Kasus 3: Kakek dan nenek -->
+                    <div class="bg-gray-700 rounded-lg p-4 md:p-6 shadow-md border border-gray-600">
+                        <h3 class="text-lg md:text-xl font-bold text-gray-200 mb-1 md:mb-2">Kasus 3: Kakek & Nenek</h3>
+                        <p class="text-sm md:text-base text-gray-300">Seorang laki-laki meninggal dengan harta bersih Rp 240.000.000. Ia tidak memiliki anak dan orang tua. Ahli warisnya adalah seorang istri, seorang kakek, dan seorang nenek.</p>
+                        <button onclick="loadCaseStudy('case3')" class="mt-2 md:mt-4 bg-green-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-green-500 transition-colors duration-200 text-sm md:text-base">
+                            Coba Simulasi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Silsilah Keluarga -->
+        <section id="silsilah" class="hidden">
+            <div class="bg-gray-800 rounded-xl shadow-lg ring-2 ring-blue-500 p-4 md:p-8 mb-4 md:mb-6">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-400 text-center mb-4 md:mb-6">Visualisasi Silsilah Keluarga</h2>
+                <div id="family-tree-container" class="family-tree bg-gray-900 rounded-lg p-4 md:p-6 min-h-[300px] flex items-center justify-center text-sm md:text-base">
+                    <p class="text-gray-400">Silakan hitung warisan terlebih dahulu untuk melihat silsilah keluarga.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal untuk Laporan Detail -->
+    <div id="report-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeReportModal()">&times;</span>
+            <h2 class="text-xl md:text-2xl font-bold text-blue-400 mb-3 md:mb-4">Laporan Pembagian Waris</h2>
+            <div id="report-content" class="space-y-3 md:space-y-4 text-gray-200 text-sm md:text-base">
+                <!-- Konten laporan detail akan dimasukkan di sini oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- JavaScript untuk Fungsionalitas -->
+<script>
+    // --- LOGIKA UTAMA APLIKASI ---
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const navItems = document.querySelectorAll('aside nav button');
+    const sections = document.querySelectorAll('main section');
+    const maxSlides = 5;
+    let lastCalculationResult = null; // Menyimpan hasil perhitungan terakhir untuk AI dan Silsilah
+
+    // Fungsi untuk navigasi antar bagian (Materi/Kalkulator/Silsilah)
+    function showSection(id) {
+        sections.forEach(section => {
+            section.classList.add('hidden');
+        });
+        document.getElementById(id).classList.remove('hidden');
+
+        navItems.forEach(item => item.classList.remove('bg-gray-700'));
+        document.getElementById('nav-' + id).classList.add('bg-gray-700');
+    }
+
+    // --- LOGIKA PRESENTASI (SLIDE) ---
+    function updateSlide() {
+        slides.forEach((slide, index) => {
+            if (index === currentSlide) {
+                slide.classList.remove('hidden');
+            } else {
+                slide.classList.add('hidden');
+            }
+        });
+        document.getElementById('slide-info').textContent = `Slide ${currentSlide + 1} dari ${maxSlides}`;
+    }
+    function nextSlide() {
+        if (currentSlide < maxSlides - 1) {
+            currentSlide++;
+            updateSlide();
+        }
+    }
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            updateSlide();
+        }
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        updateSlide(); // Tampilkan slide pertama saat halaman dimuat
+        showSection('materi'); // Tampilkan bagian materi secara default
+    });
+
+    // --- LOGIKA KALKULATOR WARIS LENGKAP ---
+    function hitungWaris() {
+        try {
+            const totalHarta = parseFloat(document.getElementById('hartaBersih').value);
+            const jSuami = parseInt(document.getElementById('jSuami').value);
+            const jIstri = parseInt(document.getElementById('jIstri').value);
+            const jAnakLaki = parseInt(document.getElementById('jAnakLaki').value || 0);
+            const jAnakPerempuan = parseInt(document.getElementById('jAnakPerempuan').value || 0);
+            const jAyah = parseInt(document.getElementById('jAyah').value);
+            const jIbu = parseInt(document.getElementById('jIbu').value);
+            const jKakek = parseInt(document.getElementById('jKakek').value);
+            const jNenek = parseInt(document.getElementById('jNenek').value);
+            const jCucuLaki = parseInt(document.getElementById('jCucuLaki').value || 0);
+            const jSaudaraKandungLaki = parseInt(document.getElementById('jSaudaraKandungLaki').value || 0);
+            const jSaudaraKandungPerempuan = parseInt(document.getElementById('jSaudaraKandungPerempuan').value || 0);
+
+            // Validasi dasar
+            if (isNaN(totalHarta) || totalHarta <= 0) {
+                showMessage("Mohon masukkan total harta yang valid (lebih dari 0).", 'error');
+                return;
+            }
+            if ((jSuami > 0 && jIstri > 0)) {
+                showMessage("Kombinasi ahli waris tidak valid.", 'error');
+                return;
+            }
+            
+            // Definisikan status keberadaan ahli waris
+            const hasChildren = jAnakLaki > 0 || jAnakPerempuan > 0;
+            const hasSon = jAnakLaki > 0;
+            const hasDaughter = jAnakPerempuan > 0;
+            const hasFather = jAyah > 0;
+            const hasMother = jIbu > 0;
+            const hasGrandson = jCucuLaki > 0;
+            const hasGrandfather = jKakek > 0;
+            const hasGrandmother = jNenek > 0;
+            const hasSiblings = jSaudaraKandungLaki > 0 || jSaudaraKandungPerempuan > 0;
+
+            let sisaHarta = totalHarta;
+            let results = {};
+            let reportDetails = [];
+            let ahliWarisPewaris = [];
+
+            const formatter = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' });
+            
+            // =======================================================
+            // 1. HITUNG ASKHABUL FURUDH (BAGIAN TETAP)
+            // =======================================================
+
+            // Suami
+            if (jSuami === 1) {
+                let bagian = hasChildren ? 1/4 : 1/2;
+                let jumlah = totalHarta * bagian;
+                results.suami = jumlah;
+                sisaHarta -= jumlah;
+                reportDetails.push({ nama: "Suami", bagian: `${bagian === 1/4 ? '1/4' : '1/2'}`, jumlah: jumlah, alasan: `Mendapat bagian ${bagian === 1/4 ? '1/4 karena ada anak' : '1/2 karena tidak ada anak'}.` });
+                ahliWarisPewaris.push({ nama: 'Suami', status: 'Dapat Warisan', alasan: `Mendapat bagian ${bagian === 1/4 ? '1/4' : '1/2'}` });
+            } else if (jSuami === 0) {
+                 ahliWarisPewaris.push({ nama: 'Suami', status: 'Tidak ada' });
+            }
+
+            // Istri
+            if (jIstri > 0) {
+                let bagian = hasChildren ? 1/8 : 1/4;
+                let jumlah = totalHarta * bagian;
+                results.istri = jumlah;
+                sisaHarta -= jumlah;
+                reportDetails.push({ nama: "Istri", bagian: `${bagian === 1/8 ? '1/8' : '1/4'}`, jumlah: jumlah, alasan: `Mendapat bagian ${bagian === 1/8 ? '1/8 karena ada anak' : '1/4 karena tidak ada anak'}.` });
+                ahliWarisPewaris.push({ nama: `Istri (${jIstri} orang)`, status: 'Dapat Warisan', alasan: `Mendapat bagian ${bagian === 1/8 ? '1/8' : '1/4'}` });
+            } else if (jIstri === 0) {
+                 ahliWarisPewaris.push({ nama: 'Istri', status: 'Tidak ada' });
+            }
+
+            // Ibu
+            if (hasMother) {
+                if (hasChildren || hasSiblings) {
+                    let jumlah = totalHarta * (1/6);
+                    results.ibu = jumlah;
+                    sisaHarta -= jumlah;
+                    reportDetails.push({ nama: "Ibu", bagian: '1/6', jumlah: jumlah, alasan: 'Mendapat 1/6 karena ada anak atau saudara.' });
+                    ahliWarisPewaris.push({ nama: 'Ibu', status: 'Dapat Warisan', alasan: 'Mendapat 1/6' });
+                } else {
+                    let jumlah = totalHarta * (1/3);
+                    results.ibu = jumlah;
+                    sisaHarta -= jumlah;
+                    reportDetails.push({ nama: "Ibu", bagian: '1/3', jumlah: jumlah, alasan: 'Mendapat 1/3 karena tidak ada anak atau saudara.' });
+                    ahliWarisPewaris.push({ nama: 'Ibu', status: 'Dapat Warisan', alasan: 'Mendapat 1/3' });
+                }
+            } else {
+                 ahliWarisPewaris.push({ nama: 'Ibu', status: 'Tidak ada' });
+            }
+
+            // Nenek
+            if (hasGrandmother) {
+                if (hasMother) {
+                    reportDetails.push({ nama: "Nenek", bagian: '0', jumlah: 0, alasan: 'Terhalang (mahjub) oleh ibu.' });
+                    ahliWarisPewaris.push({ nama: 'Nenek', status: 'Terhalang', alasan: 'Terhalang oleh ibu' });
+                } else {
+                    let jumlah = totalHarta * (1/6);
+                    results.nenek = jumlah;
+                    sisaHarta -= jumlah;
+                    reportDetails.push({ nama: "Nenek", bagian: '1/6', jumlah: jumlah, alasan: 'Mendapat 1/6 karena tidak ada ibu.' });
+                    ahliWarisPewaris.push({ nama: 'Nenek', status: 'Dapat Warisan', alasan: 'Mendapat 1/6' });
+                }
+            } else {
+                 ahliWarisPewaris.push({ nama: 'Nenek', status: 'Tidak ada' });
+            }
+
+            // Ayah (sebagai ashabul furudh jika ada anak)
+            if (hasFather) {
+                if (hasChildren) {
+                    let jumlah = totalHarta * (1/6);
+                    results.ayah = jumlah;
+                    sisaHarta -= jumlah;
+                    reportDetails.push({ nama: "Ayah", bagian: '1/6', jumlah: jumlah, alasan: 'Mendapat 1/6 karena ada anak.' });
+                    ahliWarisPewaris.push({ nama: 'Ayah', status: 'Dapat Warisan', alasan: 'Mendapat 1/6' });
+                }
+            } else {
+                ahliWarisPewaris.push({ nama: 'Ayah', status: 'Tidak ada' });
+            }
+
+            // Kakek
+            if (hasGrandfather) {
+                if (hasFather) {
+                    reportDetails.push({ nama: "Kakek", bagian: '0', jumlah: 0, alasan: 'Terhalang (mahjub) oleh ayah.' });
+                    ahliWarisPewaris.push({ nama: 'Kakek', status: 'Terhalang', alasan: 'Terhalang oleh ayah' });
+                } else {
+                     if (hasChildren) {
+                        let jumlah = totalHarta * (1/6);
+                        results.kakek = jumlah;
+                        sisaHarta -= jumlah;
+                        reportDetails.push({ nama: "Kakek", bagian: '1/6', jumlah: jumlah, alasan: 'Mendapat 1/6 karena ada anak dan tidak ada ayah.' });
+                        ahliWarisPewaris.push({ nama: 'Kakek', status: 'Dapat Warisan', alasan: 'Mendapat 1/6' });
+                     } else {
+                        // Kakek akan menjadi ashabah, dihitung nanti
+                        ahliWarisPewaris.push({ nama: 'Kakek', status: 'Ashabah', alasan: 'Mendapat sisa harta' });
+                     }
+                }
+            } else {
+                 ahliWarisPewaris.push({ nama: 'Kakek', status: 'Tidak ada' });
+            }
+            
+            // Anak Perempuan (jika tidak ada anak laki-laki)
+            if (hasDaughter && !hasSon) {
+                let bagian = (jAnakPerempuan === 1) ? 1/2 : 2/3;
+                let jumlah = totalHarta * bagian;
+                results.anakPerempuan = jumlah;
+                sisaHarta -= jumlah;
+                reportDetails.push({ nama: "Anak Perempuan", bagian: `${bagian === 1/2 ? '1/2' : '2/3'}`, jumlah: jumlah, alasan: `Mendapat ${bagian === 1/2 ? '1/2 (jika satu orang)' : '2/3 (jika lebih dari satu)'} karena tidak ada anak laki-laki.` });
+                ahliWarisPewaris.push({ nama: `Anak Perempuan (${jAnakPerempuan} orang)`, status: 'Dapat Warisan', alasan: `Mendapat bagian ${bagian === 1/2 ? '1/2' : '2/3'}` });
+            } else if (hasDaughter && hasSon) {
+                // Ashabah, dihitung nanti
+                ahliWarisPewaris.push({ nama: `Anak Perempuan (${jAnakPerempuan} orang)`, status: 'Ashabah', alasan: 'Bersama anak laki-laki' });
+            } else if (jAnakPerempuan === 0) {
+                 ahliWarisPewaris.push({ nama: `Anak Perempuan`, status: 'Tidak ada' });
+            }
+
+            // Anak Laki-laki
+            if (hasSon) {
+                 ahliWarisPewaris.push({ nama: `Anak Laki-laki (${jAnakLaki} orang)`, status: 'Ashabah', alasan: 'Mendapat sisa harta' });
+            } else if (jAnakLaki === 0) {
+                 ahliWarisPewaris.push({ nama: `Anak Laki-laki`, status: 'Tidak ada' });
+            }
+
+            // Cucu Laki-laki
+            if (hasGrandson) {
+                if (hasSon) {
+                     reportDetails.push({ nama: "Cucu Laki-laki", bagian: '0', jumlah: 0, alasan: 'Terhalang (mahjub) oleh anak laki-laki.' });
+                     ahliWarisPewaris.push({ nama: `Cucu Laki-laki (${jCucuLaki} orang)`, status: 'Terhalang', alasan: 'Terhalang oleh anak laki-laki' });
+                } else {
+                     ahliWarisPewaris.push({ nama: `Cucu Laki-laki (${jCucuLaki} orang)`, status: 'Ashabah', alasan: 'Mendapat sisa harta' });
+                }
+            } else {
+                 ahliWarisPewaris.push({ nama: `Cucu Laki-laki`, status: 'Tidak ada' });
+            }
+
+            // Saudara
+            if (hasSiblings) {
+                if (hasSon || hasFather) {
+                    reportDetails.push({ nama: "Saudara Kandung", bagian: '0', jumlah: 0, alasan: 'Terhalang (mahjub) oleh anak laki-laki atau ayah.' });
+                    ahliWarisPewaris.push({ nama: `Saudara Kandung (${jSaudaraKandungLaki}L, ${jSaudaraKandungPerempuan}P)`, status: 'Terhalang', alasan: 'Terhalang oleh anak laki-laki atau ayah' });
+                } else {
+                    ahliWarisPewaris.push({ nama: `Saudara Kandung (${jSaudaraKandungLaki}L, ${jSaudaraKandungPerempuan}P)`, status: 'Ashabah', alasan: 'Mendapat sisa harta' });
+                }
+            } else {
+                 ahliWarisPewaris.push({ nama: `Saudara Kandung`, status: 'Tidak ada' });
+            }
+
+
+            // =======================================================
+            // 2. HITUNG ASHABAH (SISA HARTA)
+            // =======================================================
+            if (sisaHarta > 0) {
+                if (hasSon) {
+                    const totalUnitAnak = (jAnakLaki * 2) + (jAnakPerempuan * 1);
+                    const perUnit = sisaHarta / totalUnitAnak;
+                    results.anakLaki = (results.anakLaki || 0) + (perUnit * 2 * jAnakLaki);
+                    if(hasDaughter) results.anakPerempuan = (results.anakPerempuan || 0) + (perUnit * jAnakPerempuan);
+                    sisaHarta = 0;
+                    
+                    if (results.anakLaki > 0) {
+                        const existingReport = reportDetails.find(r => r.nama.includes("Anak Laki-laki"));
+                        if (existingReport) {
+                            existingReport.jumlah = results.anakLaki;
+                            existingReport.bagian += ' (Ashabah)';
+                            existingReport.alasan = 'Mendapat sisa harta sebagai ashabah.';
+                        } else {
+                            reportDetails.push({ nama: "Anak Laki-laki", bagian: 'Ashabah', jumlah: results.anakLaki, alasan: `Mendapat sisa harta sebagai ashabah.` });
+                        }
+                    }
+                    if (hasDaughter) {
+                        const existingReport = reportDetails.find(r => r.nama.includes("Anak Perempuan"));
+                        if (existingReport) {
+                            existingReport.jumlah += results.anakPerempuan;
+                            existingReport.bagian = 'Ashabah (2:1)';
+                            existingReport.alasan = 'Mendapat sisa harta bersama anak laki-laki sebagai ashabah.';
+                        } else {
+                            reportDetails.push({ nama: "Anak Perempuan", bagian: 'Ashabah (2:1)', jumlah: results.anakPerempuan, alasan: `Mendapat sisa harta bersama anak laki-laki sebagai ashabah.` });
+                        }
+                    }
+
+                } else if (hasFather) {
+                    results.ayah = (results.ayah || 0) + sisaHarta;
+                    sisaHarta = 0;
+                    const ayahReport = reportDetails.find(r => r.nama === "Ayah");
+                    if (ayahReport) {
+                        ayahReport.bagian += ' + Ashabah';
+                        ayahReport.alasan += ' dan sisanya sebagai ashabah.';
+                    } else {
+                        reportDetails.push({ nama: "Ayah", bagian: 'Ashabah', jumlah: results.ayah, alasan: 'Mendapat seluruh sisa harta.' });
+                    }
+                } else if (hasGrandson && !hasSon) {
+                    results.cucuLaki = sisaHarta;
+                    sisaHarta = 0;
+                    reportDetails.push({ nama: "Cucu Laki-laki", bagian: 'Ashabah', jumlah: results.cucuLaki, alasan: 'Mendapat seluruh sisa harta sebagai ashabah karena tidak ada anak laki-laki.' });
+                } else if (hasGrandfather && !hasFather) {
+                     results.kakek = (results.kakek || 0) + sisaHarta;
+                     sisaHarta = 0;
+                     const kakekReport = reportDetails.find(r => r.nama === "Kakek");
+                     if (kakekReport) {
+                         kakekReport.bagian += ' + Ashabah';
+                         kakekReport.alasan += ' dan sisanya sebagai ashabah.';
+                     } else {
+                         reportDetails.push({ nama: "Kakek", bagian: 'Ashabah', jumlah: results.kakek, alasan: 'Mendapat seluruh sisa harta.' });
+                     }
+                } else if (hasSiblings) {
+                    const totalUnitSaudara = (jSaudaraKandungLaki * 2) + (jSaudaraKandungPerempuan * 1);
+                    const perUnit = sisaHarta / totalUnitSaudara;
+                    results.saudaraKandungLaki = (results.saudaraKandungLaki || 0) + (perUnit * 2);
+                    results.saudaraKandungPerempuan = (results.saudaraKandungPerempuan || 0) + (perUnit * 1);
+                    sisaHarta = 0;
+                    if (results.saudaraKandungLaki > 0) reportDetails.push({ nama: "Saudara Kandung Laki", bagian: 'Ashabah (2:1)', jumlah: results.saudaraKandungLaki, alasan: 'Mendapat sisa harta sebagai ashabah.' });
+                    if (results.saudaraKandungPerempuan > 0) reportDetails.push({ nama: "Saudara Kandung Perempuan", bagian: 'Ashabah (2:1)', jumlah: results.saudaraKandungPerempuan, alasan: 'Mendapat sisa harta bersama saudara laki-laki.' });
+                }
+            }
+
+            // Jika masih ada sisa harta (kasus Radd)
+            if (sisaHarta > 0) {
+                results.radd = sisaHarta;
+            }
+            
+            lastCalculationResult = {
+                harta: totalHarta,
+                ahliWaris: { jSuami, jIstri, jAnakLaki, jAnakPerempuan, jAyah, jIbu, jKakek, jNenek, jCucuLaki, jSaudaraKandungLaki, jSaudaraKandungPerempuan },
+                results,
+                reportDetails,
+                sisaHarta,
+                ahliWarisPewaris
+            };
+
+            // Tampilkan hasil singkat
+            let finalDetails = reportDetails.map(detail => {
+                if (detail.jumlah > 0) {
+                    return `<div>Bagian <strong>${detail.nama}</strong>: <span class="font-semibold">${formatter.format(detail.jumlah)}</span></div>`;
+                } else {
+                    return `<div><strong>${detail.nama}</strong>: <span class="text-red-400">${detail.alasan}</span></div>`;
+                }
+            });
+            if (sisaHarta > 0) {
+                finalDetails.push(`<div class="mt-4 pt-4 border-t border-gray-600">Sisa Harta (<strong>Radd</strong>) tidak terbagi: <span class="font-semibold">${formatter.format(sisaHarta)}</span></div>`);
+            }
+            
+            document.getElementById('hasil-detail').innerHTML = finalDetails.join('');
+            document.getElementById('hasil-kalkulator').style.display = 'block';
+            document.getElementById('btn-report').style.display = 'block';
+            
+            // Generate dan tampilkan silsilah keluarga
+            generateFamilyTree();
+            showSection('silsilah');
+
+
+        } catch (e) {
+            showMessage("Terjadi kesalahan. Pastikan semua input diisi dengan benar.", 'error');
+            console.error(e);
+        }
+    }
+
+    // --- LOGIKA STUDI KASUS ---
+    function loadCaseStudy(scenario) {
+        // Reset semua input
+        document.getElementById('hartaBersih').value = '';
+        document.getElementById('jSuami').value = 0;
+        document.getElementById('jIstri').value = 0;
+        document.getElementById('jAnakLaki').value = 0;
+        document.getElementById('jAnakPerempuan').value = 0;
+        document.getElementById('jAyah').value = 0;
+        document.getElementById('jIbu').value = 0;
+        document.getElementById('jKakek').value = 0;
+        document.getElementById('jNenek').value = 0;
+        document.getElementById('jCucuLaki').value = 0;
+        document.getElementById('jSaudaraKandungLaki').value = 0;
+        document.getElementById('jSaudaraKandungPerempuan').value = 0;
+        
+        switch(scenario) {
+            case 'case1':
+                document.getElementById('hartaBersih').value = 150000000;
+                document.getElementById('jIstri').value = 1;
+                document.getElementById('jAnakLaki').value = 1;
+                document.getElementById('jAnakPerempuan').value = 1;
+                document.getElementById('jAyah').value = 0;
+                document.getElementById('jIbu').value = 0;
+                break;
+            case 'case2':
+                document.getElementById('hartaBersih').value = 90000000;
+                document.getElementById('jSuami').value = 1;
+                document.getElementById('jSaudaraKandungLaki').value = 1;
+                document.getElementById('jSaudaraKandungPerempuan').value = 1;
+                document.getElementById('jAyah').value = 0;
+                document.getElementById('jIbu').value = 0;
+                break;
+            case 'case3':
+                 document.getElementById('hartaBersih').value = 240000000;
+                 document.getElementById('jIstri').value = 1;
+                 document.getElementById('jKakek').value = 1;
+                 document.getElementById('jNenek').value = 1;
+                 document.getElementById('jAyah').value = 0;
+                 document.getElementById('jIbu').value = 0;
+                 break;
+            default:
+                break;
+        }
+
+        // Pindah ke tab kalkulator dan langsung hitung
+        showSection('kalkulator');
+        hitungWaris();
+    }
+
+
+    // --- LOGIKA MODAL LAPORAN ---
+    function showReportModal() {
+        const reportModal = document.getElementById('report-modal');
+        const reportContent = document.getElementById('report-content');
+        
+        if (!lastCalculationResult) {
+            showMessage("Silakan hitung warisan terlebih dahulu.", 'error');
+            return;
+        }
+
+        const formatter = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' });
+        let html = `
+            <p class="mb-3 md:mb-4">Berikut adalah laporan detail pembagian harta warisan dari total <strong>${formatter.format(lastCalculationResult.harta)}</strong>.</p>
+            <h3 class="text-lg md:text-xl font-semibold text-green-400 mb-2 md:mb-2">Perincian Ahli Waris</h3>
+        `;
+
+        lastCalculationResult.reportDetails.forEach(detail => {
+            if (detail.jumlah > 0) {
+                html += `
+                    <div class="border-b border-gray-600 pb-2 mb-2">
+                        <strong class="text-base md:text-lg">${detail.nama}</strong>
+                        <p class="text-xs md:text-sm">Bagian: ${detail.bagian}</p>
+                        <p class="text-xs md:text-sm">Jumlah: <span class="font-semibold">${formatter.format(detail.jumlah)}</span></p>
+                        <p class="text-xs md:text-sm text-gray-400">Alasan: ${detail.alasan}</p>
+                    </div>
+                `;
+            } else {
+                 html += `
+                    <div class="border-b border-gray-600 pb-2 mb-2">
+                        <strong class="text-base md:text-lg">${detail.nama}</strong>
+                        <p class="text-sm text-red-400">Tidak Mendapat Warisan</p>
+                        <p class="text-xs md:text-sm text-gray-400">Alasan: ${detail.alasan}</p>
+                    </div>
+                `;
+            }
+        });
+        
+        if (lastCalculationResult.sisaHarta > 0) {
+            html += `
+                <div class="mt-3 md:mt-4 pt-3 md:pt-4 border-t border-gray-500">
+                    <strong class="text-base md:text-lg">Sisa Harta (Radd)</strong>
+                    <p class="text-xs md:text-sm">Jumlah: <span class="font-semibold">${formatter.format(lastCalculationResult.sisaHarta)}</span></p>
+                    <p class="text-xs md:text-sm text-gray-400">Sisa harta yang tidak terbagi habis.</p>
+                </div>
+            `;
+        }
+
+        reportContent.innerHTML = html;
+        reportModal.style.display = 'block';
+    }
+
+    function closeReportModal() {
+        document.getElementById('report-modal').style.display = 'none';
+    }
+
+    // --- LOGIKA SILSILAH KELUARGA ---
+    function generateFamilyTree() {
+        const container = document.getElementById('family-tree-container');
+        if (!lastCalculationResult) {
+            container.innerHTML = `<p class="text-gray-400 text-sm md:text-base">Silakan hitung warisan terlebih dahulu untuk melihat silsilah keluarga.</p>`;
+            return;
+        }
+
+        const data = lastCalculationResult.ahliWarisPewaris;
+        
+        // Filter ahli waris yang ada (status tidak 'Tidak ada')
+        const existingAhliWaris = data.filter(a => a.status !== 'Tidak ada');
+        
+        if (existingAhliWaris.length === 0) {
+             container.innerHTML = `<p class="text-gray-400 text-sm md:text-base">Tidak ada ahli waris yang dimasukkan.</p>`;
+             return;
+        }
+
+        // Kumpulkan ahli waris berdasarkan hubungan (induk, pasangan, anak)
+        let silsilah = {};
+        
+        // Pewaris (tengah)
+        const pewaris = `
+            <li class="relative">
+                <span class="inline-block p-2 bg-blue-600 rounded-lg text-white font-bold shadow-md text-sm md:text-base">Pewaris</span>
+        `;
+        
+        // Pasangan (Suami/Istri)
+        const suamiData = existingAhliWaris.find(a => a.nama.startsWith('Suami'));
+        const istriData = existingAhliWaris.find(a => a.nama.startsWith('Istri'));
+        let pasanganHtml = '';
+        if (suamiData || istriData) {
+            pasanganHtml += `<ul class="ml-4 md:ml-8 mt-2 space-y-2">`;
+            if (suamiData) {
+                const statusClass = suamiData.status === 'Terhalang' ? 'text-red-400' : 'text-green-400';
+                pasanganHtml += `
+                    <li class="relative">
+                        <span class="p-2 border border-gray-600 rounded-lg shadow-sm text-sm md:text-base">
+                            Suami
+                            <span class="text-xs md:text-sm ${statusClass} ml-2">(${suamiData.status})</span>
+                        </span>
+                    </li>
+                `;
+            }
+             if (istriData) {
+                const statusClass = istriData.status === 'Terhalang' ? 'text-red-400' : 'text-green-400';
+                pasanganHtml += `
+                    <li class="relative">
+                        <span class="p-2 border border-gray-600 rounded-lg shadow-sm text-sm md:text-base">
+                            Istri
+                            <span class="text-xs md:text-sm ${statusClass} ml-2">(${istriData.status})</span>
+                        </span>
+                    </li>
+                `;
+            }
+            pasanganHtml += `</ul>`;
+        }
+
+        // Orang tua (Ayah/Ibu)
+        const ayahData = existingAhliWaris.find(a => a.nama === 'Ayah');
+        const ibuData = existingAhliWaris.find(a => a.nama === 'Ibu');
+        let orangtuaHtml = '';
+        if (ayahData || ibuData) {
+            orangtuaHtml += `<h4 class="text-base md:text-lg font-semibold mt-4">Orang Tua</h4><ul class="ml-4 md:ml-8 mt-2 space-y-2">`;
+            if (ayahData) {
+                const statusClass = ayahData.status === 'Terhalang' ? 'text-red-400' : 'text-green-400';
+                orangtuaHtml += `
+                    <li class="relative">
+                        <span class="p-2 border border-gray-600 rounded-lg shadow-sm text-sm md:text-base">
+                            Ayah
+                            <span class="text-xs md:text-sm ${statusClass} ml-2">(${ayahData.status})</span>
+                        </span>
+                    </li>
+                `;
+            }
+            if (ibuData) {
+                const statusClass = ibuData.status === 'Terhalang' ? 'text-red-400' : 'text-green-400';
+                orangtuaHtml += `
+                    <li class="relative">
+                        <span class="p-2 border border-gray-600 rounded-lg shadow-sm text-sm md:text-base">
+                            Ibu
+                            <span class="text-xs md:text-sm ${statusClass} ml-2">(${ibuData.status})</span>
+                        </span>
+                    </li>
+                `;
+            }
+            orangtuaHtml += `</ul>`;
+        }
+
+        // Anak dan Cucu
+        const anakLakiData = existingAhliWaris.find(a => a.nama.startsWith('Anak Laki-laki'));
+        const anakPerempuanData = existingAhliWaris.find(a => a.nama.startsWith('Anak Perempuan'));
+        const cucuLakiData = existingAhliWaris.find(a => a.nama.startsWith('Cucu Laki-laki'));
+        let anakHtml = '';
+        if (anakLakiData || anakPerempuanData || cucuLakiData) {
+            anakHtml += `<h4 class="text-base md:text-lg font-semibold mt-4">Anak dan Keturunan</h4><ul class="ml-4 md:ml-8 mt-2 space-y-2">`;
+            if (anakLakiData) {
+                const statusClass = anakLakiData.status === 'Terhalang' ? 'text-red-400' : 'text-green-400';
+                anakHtml += `
+                    <li class="relative">
+                        <span class="p-2 border border-gray-600 rounded-lg shadow-sm text-sm md:text-base">
+                            Anak Laki-laki
+                            <span class="text-xs md:text-sm ${statusClass} ml-2">(${anakLakiData.status})</span>
+                        </span>
+                    </li>
+                `;
+            }
+            if (anakPerempuanData) {
+                const statusClass = anakPerempuanData.status === 'Terhalang' ? 'text-red-400' : 'text-green-400';
+                anakHtml += `
+                    <li class="relative">
+                        <span class="p-2 border border-gray-600 rounded-lg shadow-sm text-sm md:text-base">
+                            Anak Perempuan
+                            <span class="text-xs md:text-sm ${statusClass} ml-2">(${anakPerempuanData.status})</span>
+                        </span>
+                    </li>
+                `;
+            }
+            if (cucuLakiData) {
+                const statusClass = cucuLakiData.status === 'Terhalang' ? 'text-red-400' : 'text-green-400';
+                 anakHtml += `
+                    <li class="relative">
+                        <span class="p-2 border border-gray-600 rounded-lg shadow-sm ml-4 md:ml-8 text-sm md:text-base">
+                            Cucu Laki-laki
+                            <span class="text-xs md:text-sm ${statusClass} ml-2">(${cucuLakiData.status})</span>
+                        </span>
+                    </li>
+                `;
+            }
+            anakHtml += `</ul>`;
+        }
+        
+        // Kakek dan Nenek
+        const kakekData = existingAhliWaris.find(a => a.nama.startsWith('Kakek'));
+        const nenekData = existingAhliWaris.find(a => a.nama.startsWith('Nenek'));
+        let silsilahAtas = '';
+        if (kakekData || nenekData) {
+            silsilahAtas += `<h4 class="text-base md:text-lg font-semibold mt-4">Kakek dan Nenek</h4><ul class="ml-4 md:ml-8 mt-2 space-y-2">`;
+            if (kakekData) {
+                const statusClass = kakekData.status === 'Terhalang' ? 'text-red-400' : 'text-green-400';
+                silsilahAtas += `
+                    <li class="relative">
+                        <span class="p-2 border border-gray-600 rounded-lg shadow-sm text-sm md:text-base">
+                            Kakek
+                            <span class="text-xs md:text-sm ${statusClass} ml-2">(${kakekData.status})</span>
+                        </span>
+                    </li>
+                `;
+            }
+            if (nenekData) {
+                const statusClass = nenekData.status === 'Terhalang' ? 'text-red-400' : 'text-green-400';
+                 silsilahAtas += `
+                    <li class="relative">
+                        <span class="p-2 border border-gray-600 rounded-lg shadow-sm text-sm md:text-base">
+                            Nenek
+                            <span class="text-xs md:text-sm ${statusClass} ml-2">(${nenekData.status})</span>
+                        </span>
+                    </li>
+                `;
+            }
+            silsilahAtas += `</ul>`;
+        }
+
+        // Saudara Kandung
+        const saudaraData = existingAhliWaris.find(a => a.nama.startsWith('Saudara Kandung'));
+        let saudaraHtml = '';
+        if (saudaraData) {
+            const statusClass = saudaraData.status === 'Terhalang' ? 'text-red-400' : 'text-green-400';
+            saudaraHtml += `<h4 class="text-base md:text-lg font-semibold mt-4">Saudara Kandung</h4><ul class="ml-4 md:ml-8 mt-2 space-y-2">`;
+            saudaraHtml += `
+                <li class="relative">
+                    <span class="p-2 border border-gray-600 rounded-lg shadow-sm text-sm md:text-base">
+                        ${saudaraData.nama}
+                        <span class="text-xs md:text-sm ${statusClass} ml-2">(${saudaraData.status})</span>
+                    </span>
+                </li>
+            `;
+            saudaraHtml += `</ul>`;
+        }
+        
+        container.innerHTML = `
+            <div class="w-full">
+                ${silsilahAtas}
+                <div class="mt-4 md:mt-8">
+                    <span class="inline-block p-2 bg-blue-600 rounded-lg text-white font-bold shadow-md text-sm md:text-base">Pewaris</span>
+                </div>
+                ${pasanganHtml}
+                ${anakHtml}
+                ${saudaraHtml}
+            </div>
+        `;
+    }
+
+    // --- LOGIKA CHAT AI ---
+    async function sendMessage() {
+        const chatInput = document.getElementById('chat-input');
+        const chatContainer = document.getElementById('chat-container');
+        const message = chatInput.value.trim();
+        if (message === '') return;
+
+        addMessageToChat(message, 'user');
+        chatInput.value = '';
+        
+        const loadingMsg = addMessageToChat('AI sedang berpikir...', 'ai-loading');
+        
+        // Menambahkan konteks perhitungan terakhir ke dalam prompt
+        let prompt = `Anda adalah tutor ahli dalam ilmu waris Islam (ilmu mawaris). Jawablah pertanyaan berikut dengan singkat, jelas, dan lugas dalam Bahasa Indonesia. Gunakan pengetahuan Anda tentang Al-Qur'an dan Hadis. Jika pertanyaan di luar topik, mohon dijawab dengan sopan bahwa Anda hanya dapat menjawab pertanyaan tentang warisan.`;
+        if (lastCalculationResult) {
+            const ahliWarisList = Object.entries(lastCalculationResult.ahliWaris)
+                .filter(([key, value]) => value > 0)
+                .map(([key, value]) => `${key} (${value})`)
+                .join(', ');
+            prompt += `\n\nBerdasarkan perhitungan terakhir, total harta bersih adalah Rp ${lastCalculationResult.harta} dan ahli warisnya adalah: ${ahliWarisList}. Hasil perhitungannya adalah: ${JSON.stringify(lastCalculationResult.reportDetails)}.`;
+        }
+        prompt += `\n\nPertanyaan: ${message}`;
+        
+        let chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+        const payload = { contents: chatHistory };
+        const apiKey = "AIzaSyBGgPpn7t3ClcZWaS5FSGGcu2EAF5KoJy4";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+        const request = async () => {
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+            }
+            return await response.json();
+        };
+
+        const maxRetries = 5;
+        const initialDelay = 1000;
+        
+        try {
+            const result = await exponentialBackoff(request, maxRetries, initialDelay);
+            
+            // Memeriksa struktur respons dengan aman
+            if (result && result.candidates && result.candidates.length > 0 && 
+                result.candidates[0].content && result.candidates[0].content.parts && 
+                result.candidates[0].content.parts.length > 0) {
+                const aiResponse = result.candidates[0].content.parts[0].text;
+                loadingMsg.remove();
+                addMessageToChat(aiResponse, 'ai');
+            } else {
+                loadingMsg.remove();
+                addMessageToChat('Maaf, respons dari AI tidak valid. Silakan coba lagi.', 'ai');
+            }
+        } catch (error) {
+            console.error('Error saat memanggil API:', error);
+            loadingMsg.remove();
+            addMessageToChat('Maaf, terjadi kesalahan saat memproses permintaan Anda. Periksa koneksi internet Anda dan coba lagi.', 'ai');
+            showMessage('Terjadi kesalahan saat memproses permintaan. Silakan coba lagi.', 'error');
+        }
+    }
+
+    async function exponentialBackoff(request, maxRetries, initialDelay) {
+        for (let i = 0; i < maxRetries; i++) {
+            try {
+                return await request();
+            } catch (error) {
+                if (i === maxRetries - 1) throw error;
+                const delay = initialDelay * Math.pow(2, i);
+                await new Promise(resolve => setTimeout(resolve, delay));
+            }
+        }
+    }
+
+    function addMessageToChat(text, sender) {
+        const chatContainer = document.getElementById('chat-container');
+        const messageElement = document.createElement('div');
+        messageElement.classList.add('flex', 'mb-2');
+        
+        // Mengubah format Markdown **teks** menjadi <strong>teks</strong>
+        const processedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+        if (sender === 'user') {
+            messageElement.classList.add('justify-end');
+            messageElement.innerHTML = `
+                <div class="bg-blue-600 text-white rounded-xl px-4 py-2 max-w-[80%] break-words shadow-sm text-sm md:text-base">
+                    ${processedText}
+                </div>
+            `;
+        } else if (sender === 'ai') {
+            messageElement.classList.add('justify-start');
+            messageElement.innerHTML = `
+                <div class="bg-gray-700 text-white rounded-xl px-4 py-2 max-w-[80%] break-words shadow-sm text-sm md:text-base">
+                    ${processedText}
+                </div>
+            `;
+        } else if (sender === 'ai-loading') {
+            messageElement.classList.add('justify-start');
+            messageElement.innerHTML = `
+                <div class="bg-gray-700 text-white rounded-xl px-4 py-2 max-w-[80%] break-words shadow-sm animate-pulse text-sm md:text-base">
+                    ${processedText}
+                </div>
+            `;
+        }
+        chatContainer.appendChild(messageElement);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+        return messageElement;
+    }
+
+    function showMessage(message, type) {
+        const messageBox = document.getElementById('message-box');
+        messageBox.textContent = message;
+        messageBox.className = 'fixed bottom-4 right-4 px-4 py-2 rounded-lg shadow-xl text-sm md:text-base';
+        if (type === 'error') {
+            messageBox.classList.add('bg-red-500', 'text-white');
+        } else {
+            messageBox.classList.add('bg-green-500', 'text-white');
+        }
+        messageBox.style.display = 'block';
+        setTimeout(() => {
+            messageBox.style.display = 'none';
+        }, 5000);
+    }
+
+    // Auto-resize textarea
+    document.getElementById('chat-input').addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = (this.scrollHeight) + 'px';
+    });
+    
+</script>
+</body>
+</html>
